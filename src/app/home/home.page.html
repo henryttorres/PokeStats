@@ -1,20 +1,68 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Pokémon Aleatório</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="page-container">
+    <div class="action-section">
+      <ion-button
+        expand="block"
+        size="large"
+        (click)="buscarPokemon()"
+        [disabled]="carregando"
+      >
+        Buscar Pokémon
+      </ion-button>
+    </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <ion-card *ngIf="carregando" class="status-card">
+      <ion-card-content class="status-content">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+        <p>Carregando dados do Pokémon...</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="!carregando && erroMensagem" class="error-card">
+      <ion-card-content class="status-content">
+        <p class="error-text">{{ erroMensagem }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="!carregando && pokemon" class="pokemon-card">
+      <div class="sprite-wrapper">
+        <ion-img
+          *ngIf="pokemon.sprites.front_default"
+          [src]="pokemon.sprites.front_default"
+          [alt]="pokemon.name"
+          class="pokemon-sprite"
+        ></ion-img>
+      </div>
+
+      <ion-card-header class="pokemon-header">
+        <span class="pokemon-id">#{{ pokemon.id }}</span>
+        <ion-card-title class="pokemon-name">{{ pokemon.name }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content class="pokemon-details">
+        <div class="stat-box">
+          <span class="stat-label">Peso</span>
+          <span class="stat-value">{{ pesoKg }} kg</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card
+      *ngIf="!carregando && !pokemon && !erroMensagem"
+      class="empty-card"
+    >
+      <ion-card-content class="status-content">
+        <p class="empty-text">
+          Toque em <strong>Buscar Pokémon</strong> para sortear um Pokémon
+          aleatório (ID de 1 a 100).
+        </p>
+      </ion-card-content>
+    </ion-card>
   </div>
 </ion-content>
