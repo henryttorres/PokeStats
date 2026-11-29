@@ -21,6 +21,7 @@ export class OutroPokemonPage {
   buscarOutroPokemon(): void {
     this.carregando = true;
     this.erroMensagem = '';
+    this.cdr.markForCheck();
 
     this.pokemonService.buscarPokemonAleatorio().subscribe({
       next: (dados) => {
