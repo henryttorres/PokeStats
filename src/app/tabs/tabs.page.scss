@@ -3,9 +3,10 @@ ion-tab-bar {
   --border: 1px solid #e2e8f0;
   --color: #64748b;
   --color-selected: #dc2626;
-  height: 60px;
+  height: 58px;
 }
 
 ion-tab-button {
   font-weight: 600;
+  font-size: clamp(0.7rem, 3.2vw, 0.8rem);
 }

@@ -1,7 +1,8 @@
 .page-container {
+  width: 100%;
   max-width: 420px;
   margin: 0 auto;
-  padding: 8px 4px 24px;
+  padding: 8px 0 20px;
 }
 
 .action-section {
@@ -30,9 +31,9 @@
 }
 
 .sprite-wrapper {
-  width: 160px;
-  height: 160px;
-  margin: 20px auto 8px;
+  width: clamp(128px, 38vw, 160px);
+  height: clamp(128px, 38vw, 160px);
+  margin: 14px auto 6px;
   background: radial-gradient(circle, #f8fafc 0%, #e2e8f0 100%);
   border-radius: 50%;
   display: flex;
@@ -42,8 +43,8 @@
 }
 
 .pokemon-sprite {
-  width: 136px;
-  height: 136px;
+  width: 85%;
+  height: 85%;
   image-rendering: pixelated;
 
   &::part(image) {
@@ -77,7 +78,7 @@
 }
 
 .pokemon-name {
-  font-size: 1.55rem;
+  font-size: clamp(1.3rem, 5vw, 1.55rem);
   font-weight: 700;
   color: #0f172a;
   text-transform: capitalize;
@@ -138,4 +139,22 @@
 
 .empty-text {
   color: #475569;
+}
+
+@media (max-height: 640px) {
+  .page-container {
+    padding: 4px 0 12px;
+  }
+
+  .action-section {
+    margin-bottom: 10px;
+  }
+
+  .sprite-wrapper {
+    margin-top: 10px;
+  }
+
+  .pokemon-details {
+    padding-bottom: 14px;
+  }
 }
