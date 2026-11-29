@@ -1,4 +1,11 @@
 ion-tab-bar {
   --background: #ffffff;
   --border: 1px solid #e2e8f0;
+  --color: #64748b;
+  --color-selected: #dc2626;
+  height: 60px;
+}
+
+ion-tab-button {
+  font-weight: 600;
 }
