@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { PokemonResponse, PokemonService } from '../services/pokemon.service';
 
 @Component({
@@ -13,7 +13,10 @@ export class OutroPokemonPage {
   carregando = false;
   erroMensagem = '';
 
-  constructor(private pokemonService: PokemonService) {}
+  constructor(
+    private pokemonService: PokemonService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   buscarOutroPokemon(): void {
     this.carregando = true;
@@ -24,6 +27,7 @@ export class OutroPokemonPage {
         this.pokemon = dados;
         this.pesoKg = dados.weight / 10;
         this.carregando = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.pokemon = null;
@@ -31,6 +35,7 @@ export class OutroPokemonPage {
         this.carregando = false;
         this.erroMensagem =
           'Não foi possível consultar a PokéAPI no momento. Verifique sua conexão e tente novamente.';
+        this.cdr.markForCheck();
       },
     });
   }

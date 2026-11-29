@@ -57,6 +57,7 @@ src/
 
 - Node.js (v18 ou superior recomendado)
 - npm
+- Ionic CLI (opcional se usar `npx ionic serve`, ou instale globalmente com `npm install -g @ionic/cli`)
 
 ### Passo a passo
 
@@ -75,7 +76,9 @@ src/
    ```bash
    ionic serve
    ```
-   > Caso não tenha o Ionic CLI instalado globalmente, execute `npx ionic serve` ou `npm start`.
+   > Caso não tenha o Ionic CLI instalado globalmente, execute `npx ionic serve` ou `npm start` (o `@ionic/cli` já faz parte das dependências de desenvolvimento do projeto).
+   >
+   > **Windows PowerShell:** se aparecer erro de permissão de execução de scripts ao rodar `ionic serve`, execute `ionic.cmd serve` ou libere scripts locais com `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
 
 4. Para gerar o build de produção:
    ```bash
