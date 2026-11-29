@@ -1,0 +1,7 @@
+{
+  "name": "PokeStats",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
